@@ -3,10 +3,10 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from collections import deque
 import secrets, time, json, hmac, hashlib, asyncio, threading, sqlite3
-import redis
+import redis ,os
 
 app = FastAPI()
-r = redis.Redis(decode_responses=True)  # only for location
+r = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)  # only for location
 
 riders = {}
 orders = {}
