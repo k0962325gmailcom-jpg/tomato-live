@@ -6,7 +6,13 @@ import secrets, time, json, hmac, hashlib, asyncio, threading, sqlite3
 import redis ,os
 
 app = FastAPI()
-r = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)  # only for location
+import re
+_raw = os.environ.get("REDIS_URL", "redis://localhost:6379")
+_m = re.search(r"rediss?://\S+", _raw)
+_url = _m.group(0).strip('"\'') if _m else "redis://localhost:6379"
+if "upstash.io" in _url and _url.startswith("redis://"):
+    _url = "rediss://" + _url[len("redis://"):]
+r = redis.from_url(_url, decode_responses=True)
 
 riders = {}
 orders = {}
