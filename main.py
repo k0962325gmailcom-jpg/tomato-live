@@ -16,7 +16,7 @@ idempotency_keys = {}
 lock = threading.Lock()
 
 # ---------- Payment DB ----------
-db = sqlite3.connect("payments.db", check_same_thread=False)
+db = sqlite3.connect("/tmp/payments.db" if os.environ.get("VERCEL") else "payments.db", check_same_thread=False)
 db.execute("""CREATE TABLE IF NOT EXISTS payments(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     order_id TEXT, amount REAL, signature TEXT UNIQUE,
